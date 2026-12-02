@@ -1,0 +1,119 @@
+Instruções
+Objetivo da atividade
+
+Desenvolver uma aplicação prática utilizando GStreamer, integrando conhecimentos já repassados teoricamente sobre vídeo MPEG-4/H.264 com a exploração e manipulação de áudio PCM.
+
+A atividade deverá resultar em uma solução funcional, construída em C ou C++, utilizando pipelines GStreamer (basicamente uma melhoria da implementação da aula passada).
+Proposta
+
+Em grupos, desenvolvam uma aplicação multimídia capaz de trabalhar com vídeo e áudio, utilizando:
+
+    vídeo codificado em H.264/MPEG-4;
+
+    áudio em formato PCM (audio/x-raw);
+
+    elementos GStreamer para processamento, conversão e saída das mídias.
+
+A arquitetura da solução e os elementos utilizados deverão ser definidos pelo próprio grupo por meio de pesquisa na documentação do GStreamer (links passados anteriormente).
+Requisitos
+
+A aplicação deverá:
+
+    ser desenvolvida em C ou C++ utilizando GStreamer;
+
+    possuir uma fonte de vídeo e uma fonte de áudio, que poderão ser arquivos ou fontes geradas pelo próprio GStreamer;
+
+    utilizar H.264/MPEG-4 no fluxo de vídeo;
+
+    implementar uma pipeline para processamento de áudio PCM;
+
+    permitir alterar pelo menos duas características do áudio PCM, como:
+
+        taxa de amostragem;
+
+        formato/profundidade das amostras;
+
+        quantidade de canais;
+
+    permitir executar pelo menos duas configurações diferentes de PCM;
+
+    possuir uma saída funcional, por reprodução ou geração de arquivo;
+
+    apresentar tratamento básico de erros da pipeline.
+
+O grupo poderá implementar uma única pipeline integrando áudio e vídeo ou pipelines distintas dentro da mesma aplicação, desde que a arquitetura adotada seja justificada.
+Exploração prática do PCM
+
+A aplicação deverá permitir que o grupo experimente diferentes configurações de representação PCM.
+
+Por exemplo:
+
+     Configuração A - 44.100 Hz / 16 bits / estéreo
+     Configuração B - 8.000 Hz / 8 ou 16 bits / mono
+
+Os valores acima são apenas exemplos. O grupo deverá pesquisar os formatos suportados pelo GStreamer e definir suas próprias configurações.
+
+Além de implementar as configurações, o grupo deverá identificar as diferenças produzidas e relacioná-las às propriedades do áudio digital.
+Diagramas das pipelines
+
+Como parte obrigatória da atividade, o grupo deverá elaborar diagramas representando a arquitetura das pipelines implementadas.
+
+Os diagramas deverão apresentar:
+
+    fonte de áudio/vídeo;
+
+    elementos GStreamer utilizados;
+
+    sequência do fluxo entre os elementos;
+
+    elementos responsáveis por conversão ou processamento;
+
+    principais propriedades configuradas;
+
+    saída da pipeline.
+
+Os diagramas poderão ser produzidos utilizando ferramentas como Excalidraw, Draw.io ou equivalente.
+
+Exemplo conceitual:
+Fonte de áudio       ↓ Conversão       ↓ Configuração PCM (rate / format / channels)       ↓ Processamento       ↓ Saída
+
+O diagrama deverá representar a solução efetivamente implementada pelo grupo, e não apenas uma arquitetura genérica.
+Demonstração
+
+Ao final da atividade, o grupo deverá demonstrar diretamente ao professor:
+
+    a aplicação em funcionamento;
+
+    as diferentes configurações PCM implementadas;
+
+    a pipeline utilizada;
+
+    as diferenças obtidas entre as configurações;
+
+    o código responsável pela construção e configuração da pipeline;
+
+    os diagramas desenvolvidos.
+
+Durante a demonstração, os integrantes deverão ser capazes de explicar as principais decisões adotadas e a função dos elementos utilizados.
+Entregáveis
+
+Cada grupo deverá entregar:
+
+    código-fonte completo da aplicação C/C++ (via repositório Github/Gitlab);
+
+    arquivos necessários para execução, quando aplicável (áudios, vídeos etc.);
+
+    diagrama(s) das pipelines implementadas em Excalidraw, Draw.io ou formato equivalente.
+
+
+Material de apoio recomendado 
+
+
+Segue abaixo a lista de links recomendados e breve resumo dos pontos que podem ser obtidos neles: 
+
+    Basic Tutorial 2 - GStreamer Concepts - principal referência para criação programática de elementos, construção da pipeline, ligação dos elementos e tratamento de mensagens pelo Bus. GStreamer Basic Tutorial 2 - GStreamer Concepts 
+    Basic Tutorial 6 - Media Formats and Pad Capabilities - especialmente importante para esta atividade. Explica Caps e mostra como características como formato, frequência de amostragem e número de canais são negociadas entre os elementos. GStreamer Basic Tutorial 6 - Media Formats and Pad Capabilities 
+    Basic Tutorial 10 - GStreamer Tools - utilize como apoio para pesquisar elementos disponíveis, testar pipelines no terminal e investigar suas propriedades antes de implementá-las em C/C++. GStreamer Basic Tutorial 10 - GStreamer Tools 
+    Raw Audio (audio/x-raw) - referência específica para a parte de PCM. A documentação define format, rate e channels, exatamente as principais propriedades que serão manipuladas na atividade. GStreamer GStreamer - Raw Audio Media Types 
+    audioconvert - converte áudio bruto entre formatos, profundidades/representações e configurações de canais. É particularmente relevante para experimentar diferentes representações PCM. GStreamer GStreamer - audioconvert 
+    audioresample - realiza a reamostragem do áudio bruto, sendo a referência principal para experimentos envolvendo diferentes taxas de amostragem. GStreamer GStreamer - audioresample 
